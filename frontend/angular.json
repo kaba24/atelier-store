@@ -60,17 +60,21 @@
           "defaultConfiguration": "production"
         },
         "serve": {
-          "builder": "@angular/build:dev-server",
-          "configurations": {
-            "production": {
-              "buildTarget": "atelier-store-ui:build:production"
-            },
-            "development": {
-              "buildTarget": "atelier-store-ui:build:development"
-            }
-          },
-          "defaultConfiguration": "development"
+        "builder": "@angular/build:dev-server",
+        "options": {
+          "proxyConfig": "proxy.conf.json"
         },
+        "configurations": {
+          "production": {
+            "buildTarget": "atelier-store-ui:build:production"
+          },
+          "development": {
+            "buildTarget": "atelier-store-ui:build:development"
+          }
+  },
+  "defaultConfiguration": "development"
+}
+,
         "test": {
           "builder": "@angular/build:unit-test"
         }
