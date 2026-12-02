@@ -2,27 +2,14 @@ package com.atelier.store.repository;
 
 import com.atelier.store.model.Product;
 import org.springframework.data.jpa.repository.JpaRepository;
+import org.springframework.stereotype.Repository;
 
-import java.util.List;
 import java.util.Optional;
+import java.util.List;
 
-/**
- * Repository interface for Product entity.
- * Extends JpaRepository to provide standard CRUD operations.
- */
+@Repository
 public interface ProductRepository extends JpaRepository<Product, Long> {
-
-    /**
-     * Finds a product by its unique slug.
-     * @param slug The unique slug of the product.
-     * @return An Optional containing the Product if found.
-     */
+    Optional<Product> findById(Long id);
     Optional<Product> findBySlug(String slug);
-
-    /**
-     * Finds all products belonging to a given category, ignoring case.
-     * @param category The category name.
-     * @return A list of matching products.
-     */
     List<Product> findByCategoryIgnoreCase(String category);
 }

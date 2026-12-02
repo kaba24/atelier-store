@@ -32,12 +32,6 @@ public class Product {
 
     private String imageUrl;
 
-    // Default constructor
-    public Product() {
-    }
-
-    // Getters and Setters
-
     public Long getId() {
         return id;
     }
