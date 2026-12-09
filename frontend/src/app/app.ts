@@ -1,16 +1,20 @@
 import { Component, inject, OnInit, signal } from '@angular/core';
-import { RouterOutlet } from '@angular/router';
+import { RouterLink, RouterOutlet } from '@angular/router';
 import { HealthService } from './services/health.service';
+import { CartService } from './services/cart.service';
+import { AuthService } from './services/auth.service';
 
 @Component({
   selector: 'app-root',
   standalone: true,
-  imports: [RouterOutlet],
+  imports: [RouterOutlet, RouterLink],
   templateUrl: './app.html',
   styleUrl: './app.css'
 })
 export class App implements OnInit {
   private healthService = inject(HealthService);
+  readonly cartService = inject(CartService);
+  readonly authService = inject(AuthService);
   backendStatus = signal('Checking backend...');
 
   ngOnInit(): void {

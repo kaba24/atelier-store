@@ -1,27 +1,57 @@
 <div class="detail-container">
   <button class="back-button" (click)="onBackToCatalog()">← Back to Catalog</button>
 
-  <div class="product-gallery">
-    <img [src]="(product$ | async)?.imageUrl" [alt]="'Image of ' + (product$ | async)?.name" class="main-image">
-  </div>
-
-  <div class="product-details">
-    <span class="collection-tag">{{ (product$ | async)?.collection }}</span>
-    <h1 class="product-name">{{ (product$ | async)?.name }}</h1>
-
-    <p class="product-sku">SKU: (product$ | async)?.sku</p>
-
-    <div class="price-info">
-      <span class="current-price">${{ (product$ | async)?.price | number:'1.2-2' }}</span>
+  @if (product$ | async; as product) {
+    <div class="product-gallery">
+      <img [src]="product.imageUrl" [alt]="'Image of ' + product.name" class="main-image">
     </div>
 
-    <hr>
+    <div class="product-details">
+      <span class="collection-tag">{{ product.collection }}</span>
+      <h1 class="product-name">{{ product.name }}</h1>
 
-    <p class="description">{{ (product$ | async)?.description || 'No detailed description available.' }}</p>
+      <p class="product-sku">SKU: {{ product.sku }}</p>
 
-    <div class="availability">
-      <strong>Stock Status:</strong>
-      ((product$ | async)?.stockQuantity ?? 0) > 0
+      <div class="price-info">
+        <span class="current-price">${{ product.price | number:'1.2-2' }}</span>
+      </div>
+
+      <hr>
+
+      <p class="description">{{ product.description || 'No detailed description available.' }}</p>
+
+      <div class="availability">
+        <strong>Stock Status:</strong>
+        {{ product.stockQuantity > 0 ? 'In Stock (' + product.stockQuantity + ' available)' : 'Out of Stock' }}
+      </div>
+
+      @if (product.stockQuantity > 0) {
+        <div class="cart-actions">
+          <div class="quantity-selector">
+            <button
+              type="button"
+              (click)="updateQuantity(-1, product.stockQuantity)"
+              [disabled]="quantity() <= 1">
+              -
+            </button>
+            <span>{{ quantity() }}</span>
+            <button
+              type="button"
+              (click)="updateQuantity(1, product.stockQuantity)"
+              [disabled]="quantity() >= product.stockQuantity">
+              +
+            </button>
+          </div>
+
+          <button type="button" class="add-to-cart-button" (click)="onAddToCart(product)">
+            Add to Cart
+          </button>
+        </div>
+
+        @if (addedToCart()) {
+          <p class="cart-confirmation">Added {{ quantity() }} × {{ product.name }} to your cart.</p>
+        }
+      }
     </div>
-  </div>
+  }
 </div>

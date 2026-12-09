@@ -1,0 +1,2 @@
+FROM rafw007/gemma4-e2b-claude-coder:latest
+PARAMETER num_ctx 32768

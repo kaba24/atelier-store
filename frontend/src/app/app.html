@@ -1,6 +1,21 @@
 <header class="main-header">
-  <div class="header-content">
-    <h1>ATELIER STORE</h1>
+  <div class="header-content" style="display: flex; justify-content: space-between; align-items: center;">
+    <h1 style="margin: 0;">
+      <a routerLink="/" style="text-decoration: none; color: inherit;">ATELIER STORE</a>
+    </h1>
+
+    <nav class="header-nav" style="display: flex; align-items: center; gap: 1.25rem;">
+      <a routerLink="/cart" class="cart-link" style="text-decoration: none; font-weight: 600;">
+        Cart ({{ cartService.itemCount() }})
+      </a>
+
+      @if (authService.isLoggedIn()) {
+        <span>{{ authService.currentUser()?.email }}</span>
+        <button type="button" (click)="authService.logout()">Logout</button>
+      } @else {
+        <a routerLink="/login" style="text-decoration: none; font-weight: 600;">Sign In</a>
+      }
+    </nav>
   </div>
 </header>
 
