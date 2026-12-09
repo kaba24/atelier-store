@@ -10,6 +10,11 @@
       </a>
 
       @if (authService.isLoggedIn()) {
+        @if (authService.isAdmin()) {
+          <a routerLink="/admin" style="text-decoration: none; font-weight: 700; color: #b45309;">
+            Admin Panel
+          </a>
+        }
         <span>{{ authService.currentUser()?.email }}</span>
         <button type="button" (click)="authService.logout()">Logout</button>
       } @else {

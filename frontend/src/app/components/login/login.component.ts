@@ -159,10 +159,10 @@ export class LoginComponent implements OnInit {
       ? this.authService.register(email, password, fullName)
       : this.authService.login(email, password);
 
-    request$.subscribe({
+        request$.subscribe({
       next: () => {
         this.isProcessing = false;
-        this.router.navigate(['/']);
+        this.router.navigate([this.authService.isAdmin() ? '/admin' : '/']);
       },
       error: (err) => {
         this.isProcessing = false;
